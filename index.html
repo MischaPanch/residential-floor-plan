@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f4ee">
+<title>Residential floor plan · Plan study</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f4ee;--ink:#202e34;--muted:#556367;--rule:#c9cfca;--board:#173e61;--blue:#22577b;--orange:#ffd19b;--mono:"IBM Plex Mono",Consolas,monospace;--sans:"Instrument Sans","Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans)}
+button,summary,input{font:inherit}button,summary,label{cursor:pointer}button{color:inherit}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2086af;outline-offset:3px}
+header{height:62px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,72px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:650;letter-spacing:-.04em}.brand svg{width:29px;height:29px}.print{padding:8px 14px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:5px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.print svg{width:16px;height:16px}
+main{max-width:1740px;margin:auto;padding:clamp(23px,3vw,44px) clamp(16px,4vw,72px) 24px}h1,h2,h3,p{margin:0}h1{font:normal clamp(35px,4vw,59px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.05em}.intro{margin-top:9px;color:var(--muted);font-size:15px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,300px);gap:clamp(18px,2vw,32px);margin-top:25px;align-items:start}.drawing{border:1px solid #bac3bf;border-radius:7px;background:#fdfdf8;overflow:hidden}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid var(--rule);min-height:49px}.toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.toggle input{accent-color:var(--blue);width:16px;height:16px;margin:0}.zoom{display:flex;align-items:center;gap:3px}.zoom button{background:transparent;border:1px solid transparent;border-radius:4px;height:29px;min-width:29px;display:grid;place-items:center;font-size:18px}.zoom button:hover{background:#e8ede8}.zoom button:disabled{opacity:.35}.zoom output{font:12px var(--mono);min-width:42px;text-align:center}.zoom .fit{font:600 12px var(--sans);border-color:var(--rule);padding:0 8px;margin-left:5px}
+.stage{height:clamp(460px,62vh,760px);background-color:var(--board);background-image:linear-gradient(90deg,#ffffff07 1px,transparent 1px),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),linear-gradient(#ffffff09 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;position:relative;overflow:hidden}
+#plan{width:100%;height:100%;display:block;touch-action:pan-y;user-select:none}#plan.enlarged{cursor:grab;touch-action:none}#plan.moving{cursor:grabbing}
+.legend{display:flex;align-items:center;gap:13px 20px;flex-wrap:wrap;padding:10px 14px;font:12px var(--sans);color:#42555d}.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{width:24px;height:14px}.legend .est{font:bold 16px var(--mono);color:#8c490c}
+.side h2{font:normal 26px/1.12 "Instrument Serif",Georgia,serif;letter-spacing:-.04em}.side-head{display:flex;justify-content:space-between;align-items:baseline;padding:2px 0 12px;border-bottom:2px solid var(--ink)}.unit{font:12px var(--mono);color:var(--muted)}
+.schedule{list-style:none;padding:0;margin:0}.schedule li{border-bottom:1px solid var(--rule)}.schedule button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:baseline;text-align:left;width:100%;padding:12px 7px;background:transparent;border:0;border-left:3px solid transparent}.schedule button:hover,.schedule button[aria-expanded=true]{background:#e5ece8;border-left-color:var(--blue)}.room-name{font-weight:620;font-size:14px}.size{font:12px var(--mono);color:#42555d}.estimate .size{color:#844910}.detail{padding:0 12px 13px;border-left:3px solid var(--blue);background:#e5ece8;color:#354b52;font-size:13px;line-height:1.55}.detail p+p{margin-top:5px}
+.notes{margin-top:18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.notes summary{font-size:14px;font-weight:650;padding:11px 1px}.notes p{font-size:13px;color:var(--muted);padding-bottom:10px}.hint{font-size:13px;color:var(--muted);margin-top:12px}
+#plan text{pointer-events:none}#plan .room{cursor:pointer;outline:none;fill:#fff;fill-opacity:.035;stroke:transparent;stroke-width:4}#plan .room:hover,#plan .room:focus-visible{fill-opacity:.16;stroke:#c1e6ec}#plan .room.active{fill:#8fe5f0;fill-opacity:.18;stroke:#9fdfeb}#plan .structure{pointer-events:none}#plan .rlabel{fill:#f7f9ee;font:600 30px var(--sans);text-anchor:middle}#plan .minor{fill:#bcd0da;font:21px var(--mono);text-anchor:middle}#plan .measure{font:23px var(--mono);fill:#deebe9;paint-order:stroke;stroke:var(--board);stroke-width:10;stroke-linejoin:round;text-anchor:middle}#plan .measure.estimated{fill:var(--orange)}#plan .line{fill:none;stroke:#a7c6d0;stroke-width:1.7}#plan .line.estimated{stroke:var(--orange);stroke-dasharray:9 5}#plan .small{font:19px var(--mono);fill:#d2e2e7}#plan .estimated.small{fill:var(--orange)}#plan .small.center{text-anchor:middle}#plan .dimensions.off{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.print-note{display:none}
+@media(max-width:940px){.workspace{grid-template-columns:minmax(0,1fr) 235px}.tools{padding-inline:8px}.stage{height:clamp(410px,55vh,650px)}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr;gap:22px}.stage{height:auto;aspect-ratio:1.26}.side{max-width:none}.legend{gap:8px 13px}.intro{font-size:14px}}
+@media(max-width:420px){header{height:54px}main{padding:22px 10px}.tools{min-height:45px}.workspace{margin-top:15px}.legend{font-size:11px}.stage{aspect-ratio:1.07}}
+@page{size:A4 landscape;margin:9mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white}header,.intro,.side,.tools,.hint,.print{display:none}main{padding:0;max-width:none}h1{font-size:21pt}main>.print-note{display:block;font-size:9pt;margin:2mm 0}.workspace{display:block;margin-top:2mm}.drawing{border:0}.stage{height:145mm;aspect-ratio:auto}.legend{padding:2mm 0}.room.active{fill-opacity:.035!important;stroke:transparent!important}#plan .dimensions.off{display:block}.print-note:last-child{display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h24v24H3zM3 17h12V3m0 14v10m0-15h12"/><path d="M7 21h4v3H7z" fill="currentColor" stroke="none"/></svg>Plan study</div><button class="print" id="print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 12h10v6H5z"/><path d="M14 9h2"/></svg>Print drawing</button></header>
+<main><h1>Residential floor plan</h1><p class="intro">A measured drawing from eight field sketches. Select a room to inspect its dimensions and openings.</p><p class="print-note">Sketch reconstruction · Dimensions in centimetres · ≈ indicates an estimate. The new-room door opens into the kitchen. Other swings and wall thicknesses are inferred.</p>
+<div class="workspace"><section class="drawing" aria-label="Interactive floor plan">
+<div class="tools"><label class="toggle"><input id="dimensions" type="checkbox" checked>Dimensions</label><div class="zoom" role="group" aria-label="Drawing zoom"><button type="button" id="out" aria-label="Zoom out">−</button><output id="percent" aria-live="polite">100%</output><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" class="fit" id="fit" aria-label="Fit whole drawing">Fit</button></div></div>
+<div class="stage"><svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-905 -248 1940 1570" aria-labelledby="plan-title plan-desc"><title id="plan-title">Residential floor plan</title><desc id="plan-desc">Entrance at the bottom. Living room on the left, kitchen above the hallway, and new room above Gustav’s room extending 120 cm past the kitchen. Its entrance opens into the kitchen near the top exit. The bathroom and Erika’s room are to the right of the entrance.</desc><defs>
+<pattern id="wall-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(42)"><rect width="10" height="10" fill="#afc9d2"/><path d="M0 0V10" stroke="#54778a" stroke-width="2.6"/></pattern>
+<pattern id="closet-hatch" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(35)"><path d="M0 0V14" stroke="#a4c1cf" opacity=".35" stroke-width="1.7"/></pattern>
+</defs><g id="rooms"></g><g id="walls" class="structure"></g><g id="features" class="structure"></g><g id="labels" class="structure"></g><g id="dims" class="dimensions structure"></g><g id="scale" class="structure"></g></svg></div>
+<div class="legend" aria-label="Drawing legend"><span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h22" stroke="#4c6778" stroke-width="5"/></svg>Wall</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#31566a" aria-hidden="true"><path d="M5 13V2a11 11 0 0 1 11 11" stroke-dasharray="2 1"/><path d="M5 13V2" stroke-width="2"/></svg>Door swing</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#32778b" aria-hidden="true"><path d="M2 5h20v4H2zM2 7h20"/></svg>Window</span><span><b class="est">≈</b>Estimated</span></div>
+</section><aside class="side"><div class="side-head"><h2>Room schedule</h2><span class="unit">cm</span></div><ul class="schedule" id="schedule"></ul><details class="notes"><summary>Drawing notes</summary>
+<p>The overview supplies the room arrangement. Dimensioned sketches supply the lengths. Parallel walls share the same scale throughout.</p><p>Warm dashed dimensions and the ≈ symbol mark estimates. The room notes identify inferred openings and approximate measurements. All hinges, swing directions, stair treads and wall thicknesses are schematic.</p><p>The kitchen wall segments total 628 cm against a 650 cm overall length. The 22 cm difference is absorbed in the unlabelled solid wall. The 85 cm opening on the short wall has no confirmed door leaf.</p></details><p class="hint">Zoom in for detail. Drag the enlarged drawing or use the arrow keys to pan.</p></aside></div>
+</main>
+<script>
+'use strict';
+// Plan coordinates use centimetres. Room polygons follow the inside faces of the walls.
+const rooms = [
+  {id:'living', name:'Living room', size:'≈775 × 445', estimated:true, points:'-785,660 -10,660 -10,1045 -235,1045 -235,1105 -785,1105', label:[-390,850], notes:['The lower wall runs 140 + 410 + 225 cm. The last 225 cm steps inward by 60 cm. The approximate depth uses the 285 and 160 cm side readings.','The 142 cm window starts 175 cm from the left corner. The 90 cm doorway to the hallway and its position are estimated.']},
+  {id:'kitchen', name:'Kitchen', size:'335 × 650', points:'0,0 335,0 335,650 0,650', label:[168,337], notes:['A 98 cm door meets the hallway 5 cm from the corner. The opposite short wall has a 10 cm return, an 85 cm exit and 240 cm of wall.','The 80 cm window is set 60 cm from the end. The new-room door opens into the kitchen about 10 cm down the shared wall from the top exit.']},
+  {id:'hall', name:'Hallway', size:'430 × 150', points:'0,660 560,660 560,810 0,810', label:[168,724], notes:['The measured hallway is 430 × 150 cm. An estimated 130 cm continuation reaches Erika’s doorway and the bathroom.','The hall serves the living room, kitchen, Gustav’s room, bathroom and Erika’s room. Its connection to the entrance and stairs is estimated.']},
+  {id:'new', name:'New room', size:'≈320 × 440', estimated:true, points:'345,-120 665,-120 665,320 345,320', label:[505,106], notes:['The room extends 120 cm beyond the kitchen’s top wall. Its width follows Gustav’s room, giving an estimated footprint of 320 × 440 cm.','Two windows share the right wall symmetrically. At an estimated 80 cm each, they leave three equal clear spans of about 93 cm.','The doorway starts about 10 cm down the shared wall from the kitchen’s top corner. The estimated 85 cm leaf opens into the kitchen, hinged at the end nearest the exit.']},
+  {id:'gustav', name:'Gustav’s room', size:'320 × 320', points:'345,330 665,330 665,650 345,650', label:[505,475], notes:['The room measures 320 cm in both directions. Its 102 cm window sits 103 cm from the hallway end of the outside wall.','The 86 cm hallway door is approximately 16 cm from the kitchen-side corner.']},
+  {id:'bath', name:'Bathroom', size:'≈215 × 373', estimated:true, points:'345,820 560,820 560,1193 345,1193', label:[452,1016], notes:['The estimated footprint fills the space between the entrance and Erika’s room. The hallway door is drawn at an estimated 80 cm.','The bathroom has no window.']},
+  {id:'erika', name:'Erika’s room', size:'330 × 533', points:'570,660 900,660 900,1193 570,1193', label:[735,946], notes:['The 533 cm depth combines a 390 cm solid wall, an 83 cm hallway door and a 60 cm closet.','The 100 cm window sits 62 cm from the bathroom-side corner of the outer wall.']},
+  {id:'entry', name:'Entrance & stairs', size:'≈335 × 285', estimated:true, points:'0,820 335,820 335,1105 0,1105', label:[220,992], notes:['The entrance and stair position follow the layout sketch. The 335 × 285 cm enclosure, 95 cm entrance door, stair width and tread spacing are estimated.']}
+];
+const svg = document.querySelector('#plan');
+const NS = svg.namespaceURI;
+const byId = id => document.getElementById(id);
+function draw(parent, tag, attrs, content) {
+  const el = document.createElementNS(NS, tag);
+  for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  if (content !== undefined) el.textContent=content;
+  parent.append(el);
+  return el;
+}
+function path(parent,d,attrs={}) { return draw(parent,'path',{d,...attrs}); }
+function label(parent,x,y,content,cls,attrs={}) {return draw(parent,'text',{x,y,class:cls,...attrs},content);}
+let selected = null;
+function selectRoom(id) {
+  selected = selected===id ? null : id;
+  for(const r of rooms){
+    const active=r.id===selected;
+    byId('shape-'+r.id).classList.toggle('active',active);
+    byId('shape-'+r.id).setAttribute('aria-pressed',active);
+    byId('pick-'+r.id).setAttribute('aria-expanded',active);
+    byId('detail-'+r.id).hidden=!active;
+  }
+  showOpeningWidths(selected);
+}
+for(const r of rooms){
+  const poly=draw(byId('rooms'),'polygon',{id:'shape-'+r.id,points:r.points,class:'room',tabindex:0,role:'button','aria-label':r.name+', '+r.size+' centimetres','aria-pressed':false});
+  poly.addEventListener('click',()=>{if(!suppressClick) selectRoom(r.id)});
+  poly.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();selectRoom(r.id)}});
+  const li=document.createElement('li'), btn=document.createElement('button'), panel=document.createElement('div');
+  if(r.estimated) li.className='estimate';
+  btn.id='pick-'+r.id; btn.setAttribute('aria-controls','detail-'+r.id);btn.setAttribute('aria-expanded','false');
+  for(const [cls,value] of [['room-name',r.name],['size',r.size]]){const span=document.createElement('span');span.className=cls;span.textContent=value;btn.append(span)}
+  panel.id='detail-'+r.id;panel.className='detail';panel.hidden=true;
+  for(const sentence of r.notes){const p=document.createElement('p');p.textContent=sentence;panel.append(p)}
+  btn.addEventListener('click',()=>selectRoom(r.id));li.append(btn,panel);byId('schedule').append(li);
+  const [x,y]=r.label;
+  label(byId('labels'),x,y,r.id==='entry'?'Entrance':r.name,'rlabel');
+}
+// Each physical wall is drawn once. Gaps are shared by both adjoining rooms.
+const walls=byId('walls'), features=byId('features');
+function wall(axis,fixed,start,end,thickness,openings=[]){
+  const horizontal=axis==='h';
+  let cursor=start;
+  function solid(from,to){
+    if(to<=from)return;
+    const box=horizontal?{x:from,y:fixed-thickness/2,width:to-from,height:thickness}:{x:fixed-thickness/2,y:from,width:thickness,height:to-from};
+    draw(walls,'rect',{...box,fill:'url(#wall-hatch)',stroke:'#eaf1ec','stroke-width':1.8});
+  }
+  for(const [a,b] of openings){solid(cursor,a);cursor=b}
+  solid(cursor,end);
+}
+function windowAt(x,y,length,rotation=0){
+  const g=draw(features,'g',{transform:'translate('+x+' '+y+') rotate('+rotation+')',class:'window-symbol'});
+  draw(g,'rect',{x:0,y:-6,width:length,height:12,fill:'#234e68',stroke:'#93e6ed','stroke-width':2.6});
+  path(g,'M0 0H'+length+' M'+length/2+' -6v12',{stroke:'#b6f4f1','stroke-width':2.3});
+}
+function door(x,y,width,rotation=0,swing=1,estimate=false){
+  const g=draw(features,'g',{transform:'translate('+x+' '+y+') rotate('+rotation+') scale(1 '+swing+')',fill:'none',stroke:estimate?'#ffd19b':'#dfebdf',class:'door-symbol'});
+  path(g,'M'+width+' 0 A'+width+' '+width+' 0 0 1 0 '+width,{'stroke-width':2.1,'stroke-dasharray':'6 4'});
+  path(g,'M0 0 V'+width,{'stroke-width':3.6});
+}
+// Kitchen and bedrooms above the hallway.
+wall('h',-8,-16,345,16,[[240,325]]);
+wall('h',-128,329,681,16);
+wall('v',337,-120,-16,16);
+wall('v',-8,0,650,16,[[60,140]]); windowAt(-8,60,80,90);
+wall('v',340,0,650,10,[[10,95]]); door(340,10,85,90,1,true);
+wall('h',325,345,665,10);
+const windowWidth=80, clearSpan=(440-2*windowWidth)/3;
+const firstWindow=-120+clearSpan, secondWindow=320-clearSpan-windowWidth;
+const newRoomWindows=[firstWindow,secondWindow].map(start=>[start,start+windowWidth]);
+wall('v',673,-120,650,16,[...newRoomWindows,[445,547]]);
+for(const [start] of newRoomWindows)windowAt(673,start,windowWidth,90);
+windowAt(673,445,102,90);
+wall('h',655,-10,681,10,[[232,330],[361,447]]);
+door(330,655,98,180,1);door(361,655,86,0,-1);
+// Living-room recess and western window.
+wall('h',652,-801,-10,16,[[-610,-468]]);windowAt(-610,652,142);
+wall('v',-793,660,1105,16);wall('h',1113,-801,-219,16);
+wall('v',-227,1045,1105,16);wall('h',1053,-235,0,16);
+wall('v',-5,660,1045,10,[[692,782]]);door(-5,692,90,90,1,true);
+// The landing continues east of the measured 430 cm hall.
+wall('h',652,681,916,16);wall('v',908,660,1193,16);
+wall('v',565,660,1193,10,[[720,803]]);door(565,720,83,90,-1);
+wall('h',815,-10,560,10,[[46,146],[398,478]]);door(398,815,80,0,1,true);
+wall('v',340,820,1105,10);wall('v',337,1105,1193,16);
+wall('h',1201,329,916,16,[[632,732]]);windowAt(632,1201,100);
+wall('v',-8,1053,1105,16);wall('h',1113,-16,345,16,[[47,142]]);door(47,1113,95,0,-1,true);
+// The closet and stair flight are drawn as fittings, with lighter line weight.
+draw(features,'rect',{x:570,y:660,width:330,height:60,fill:'url(#closet-hatch)',stroke:'#8eabbc','stroke-width':2});
+label(byId('labels'),735,697,'Closet · 60','minor');
+draw(features,'rect',{x:46,y:820,width:100,height:178,fill:'#ffffff05',stroke:'#9ab6c7','stroke-width':2});
+for(let y=840;y<998;y+=22)path(features,'M46 '+y+'h100',{stroke:'#95afc1','stroke-width':1.6});
+path(features,'M96 978V835m-8 12 8-12 8 12',{fill:'none',stroke:'#d6e5e6','stroke-width':3});
+label(byId('labels'),96,949,'Stairs','minor',{'paint-order':'stroke',stroke:'#234864','stroke-width':8});
+const dims=byId('dims');
+function dimension(x1,y1,x2,y2,offset,txt,estimated=false,parent=dims){
+  const vert=x1===x2, cls=estimated?' estimated':'';
+  const x=vert?x1+offset:(x1+x2)/2,y=vert?(y1+y2)/2:y1+offset;
+  const line=vert?'M'+x+' '+y1+'V'+y2:'M'+x1+' '+y+'H'+x2;
+  path(parent,line,{class:'line'+cls});
+  for(const [a,b] of [[x1,y1],[x2,y2]]){
+    const tx=vert?x:a,ty=vert?b:y;
+    path(parent,'M'+(tx-5)+' '+(ty+7)+'l10 -14',{class:'line'+cls});
+    const sign=Math.sign(offset);
+    const faint=vert?'M'+(a+6*sign)+' '+b+'H'+(x+7*sign):'M'+a+' '+(b+6*sign)+'V'+(y+7*sign);
+    path(parent,faint,{class:'line',opacity:.45});
+  }
+  label(parent,x,y-7,txt,'measure'+cls,vert?{transform:'rotate(-90 '+x+' '+y+')'}:{});
+}
+dimension(0,0,335,0,-62,'335');dimension(345,-120,665,-120,-62,'≈320',true);
+dimension(345,-120,345,0,37,'120');
+dimension(0,0,0,650,-71,'650');dimension(665,-120,665,320,67,'≈440',true);
+dimension(665,330,665,650,67,'320');dimension(345,330,665,330,37,'320');
+dimension(-785,660,-10,660,-63,'775');dimension(-785,660,-785,1105,-61,'≈445',true);
+dimension(-235,1045,-10,1045,48,'225');dimension(-235,1045,-235,1105,-53,'60');
+dimension(0,810,430,810,-30,'430');dimension(0,660,0,810,40,'150');
+dimension(345,1193,560,1193,62,'≈215',true);dimension(345,820,345,1193,36,'≈373',true);
+dimension(570,1193,900,1193,62,'330');dimension(900,660,900,1193,66,'533');
+// Opening dimensions are shown at the selected room so nearby callouts stay legible.
+const openingWidths = {
+  living:[[-610,660,-468,660,42,'142'],[-10,692,-10,782,-55,'≈90',true]],
+  kitchen:[[0,60,0,140,45,'80'],[232,650,330,650,-53,'98'],[240,0,325,0,-23,'85'],[345,10,345,95,42,'≈85',true]],
+  new:[...newRoomWindows.map(([a,b])=>[665,a,665,b,-36,'≈80',true]),[345,10,345,95,42,'≈85',true]],
+  gustav:[[665,445,665,547,-38,'102'],[361,650,447,650,-46,'86']],
+  bath:[[398,820,478,820,55,'≈80',true]],
+  erika:[[632,1193,732,1193,-44,'100'],[570,720,570,803,58,'83']],
+  entry:[[47,1105,142,1105,-38,'≈95',true]],
+  hall:[[232,650,330,650,-47,'98'],[361,650,447,650,-47,'86'],[570,720,570,803,55,'83'],[398,820,478,820,52,'≈80',true],[-10,692,-10,782,-50,'≈90',true]]
+};
+const openingMarks = draw(dims,'g',{id:'opening-marks'});
+function showOpeningWidths(id){
+  openingMarks.replaceChildren();
+  for(const [x1,y1,x2,y2,offset,text,estimated] of openingWidths[id] || []){
+    dimension(x1,y1,x2,y2,offset,text,estimated,openingMarks);
+  }
+}
+// Graphic scale stays proportional through zoom and print.
+const scale=byId('scale');
+label(scale,-785,1232,'Metres','small');path(scale,'M-785 1252h200',{stroke:'#e6efed','stroke-width':4});
+for(let n=0;n<=2;n++){const x=-785+100*n;path(scale,'M'+x+' 1243v18',{stroke:'#e6efed','stroke-width':3});label(scale,x,1287,String(n),'small center')}
+const initial=[-905,-248,1940,1570], levels=[1,1.25,1.5,2,2.75,4], center=[initial[0]+initial[2]/2,initial[1]+initial[3]/2];
+let level=0, cx=center[0],cy=center[1],drag=null,suppressClick=false;
+function renderView(){
+  const z=levels[level],w=initial[2]/z,h=initial[3]/z;
+  cx=Math.min(initial[0]+initial[2]-w/2,Math.max(initial[0]+w/2,cx));cy=Math.min(initial[1]+initial[3]-h/2,Math.max(initial[1]+h/2,cy));
+  svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));svg.classList.toggle('enlarged',level>0);
+  byId('percent').textContent=Math.round(100*z)+'%';byId('out').disabled=!level;byId('in').disabled=level===levels.length-1;
+}
+function fit(){level=0;cx=center[0];cy=center[1];renderView()}
+byId('in').addEventListener('click',()=>{if(level<levels.length-1){level++;renderView()}});
+byId('out').addEventListener('click',()=>{if(level>0){level--;renderView()}});
+byId('fit').addEventListener('click',fit);byId('dimensions').addEventListener('change',e=>dims.classList.toggle('off',!e.target.checked));
+svg.tabIndex=0;svg.addEventListener('keydown',e=>{
+  const deltas={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  if(!level||!deltas[e.key])return;e.preventDefault();const [dx,dy]=deltas[e.key];cx+=dx*100/levels[level];cy+=dy*100/levels[level];renderView();
+});
+svg.addEventListener('pointerdown',e=>{if(level>0&&e.button===0)drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,scale:svg.getScreenCTM().a}});
+svg.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!suppressClick&&Math.hypot(dx,dy)<4)return;
+  if(!suppressClick){suppressClick=true;svg.setPointerCapture(e.pointerId);svg.classList.add('moving')}
+  cx=drag.cx-dx/drag.scale;cy=drag.cy-dy/drag.scale;renderView();
+});
+function endDrag(e){if(!drag||drag.id!==e.pointerId)return;drag=null;svg.classList.remove('moving');setTimeout(()=>{suppressClick=false},0)}
+window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+let beforePrint=null;
+window.addEventListener('beforeprint',()=>{if(!beforePrint)beforePrint=[level,cx,cy];fit()});
+window.addEventListener('afterprint',()=>{if(beforePrint){[level,cx,cy]=beforePrint;beforePrint=null;renderView()}});
+byId('print').addEventListener('click',()=>window.print());renderView();
+</script>
+</body></html>
