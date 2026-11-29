@@ -27,6 +27,9 @@ main{max-width:1740px;margin:auto;padding:clamp(23px,3vw,44px) clamp(16px,4vw,72
 .schedule button{row-gap:2px}
 .schedule .room-area{grid-column:1;grid-row:2;font-size:12px;color:var(--muted)}
 #plan .area-label{fill:#f3f2e9;font:500 25px var(--sans);text-anchor:middle}
+#plan .chimney-label{fill:#fff7e5;font:600 22px var(--sans);text-anchor:middle;paint-order:stroke;stroke:#446079;stroke-width:3}
+#plan .drill-pair circle{fill:#ff4b4b;stroke:#ffe0da;stroke-width:2}
+#plan .drill-label{fill:#ffe3da;font:600 22px var(--sans);paint-order:stroke;stroke:var(--board);stroke-width:5;stroke-linejoin:round}
 #plan .heating-label{fill:#fff2df;font:600 23px var(--sans);text-anchor:middle}
 .heating-swatch{display:inline-block;width:19px;height:12px;background:var(--floor-heating);border-radius:2px}
 @media(max-width:940px){.workspace{grid-template-columns:minmax(0,1fr) 235px}.tools{padding-inline:8px}.stage{height:clamp(410px,55vh,650px)}}
@@ -41,19 +44,20 @@ main{max-width:1740px;margin:auto;padding:clamp(23px,3vw,44px) clamp(16px,4vw,72
 <main><h1>Residential floor plan</h1><p class="intro">A measured drawing from eight field sketches. Select a room to inspect its dimensions and openings.</p><p class="print-note">Sketch reconstruction · Dimensions in centimetres · ≈ indicates an estimate. The new-room door opens into the kitchen. Other swings and wall thicknesses are inferred.</p>
 <div class="workspace"><section class="drawing" aria-label="Interactive floor plan">
 <div class="tools"><label class="toggle"><input id="dimensions" type="checkbox" checked>Dimensions</label><div class="zoom" role="group" aria-label="Drawing zoom"><button type="button" id="out" aria-label="Zoom out">−</button><output id="percent" aria-live="polite">100%</output><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" class="fit" id="fit" aria-label="Fit whole drawing">Fit</button></div></div>
-<div class="stage"><svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-905 -248 1940 1570" aria-labelledby="plan-title plan-desc"><title id="plan-title">Residential floor plan</title><desc id="plan-desc">Entrance at the bottom. Living room on the left, kitchen above the hallway, and new room above Bedroom 1 extending 120 cm past the kitchen. Its entrance opens into the kitchen near the top exit. The bathroom and Bedroom 2 are to the right of the entrance. Solid terracotta marks floor heating in the kitchen and bathroom.</desc><defs>
+<div class="stage"><svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="-905 -248 1940 1570" aria-labelledby="plan-title plan-desc"><title id="plan-title">Residential floor plan</title><desc id="plan-desc">Entrance at the bottom. Living room on the left, kitchen above the hallway, and new room above Bedroom 1 extending 120 cm past the kitchen. Its entrance opens into the kitchen near the top exit. The bathroom and Bedroom 2 are to the right of the entrance. Solid terracotta marks floor heating in the kitchen and bathroom. Four pairs of red points labeled drilled appear in the new room and both bedrooms.</desc><defs>
 <pattern id="wall-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(42)"><rect width="10" height="10" fill="#afc9d2"/><path d="M0 0V10" stroke="#54778a" stroke-width="2.6"/></pattern>
+<pattern id="chimney-masonry" patternUnits="userSpaceOnUse" width="36" height="24"><rect width="36" height="24" fill="#446079"/><path d="M0 0H36M0 12H36M12 0v12m18 0v12" fill="none" stroke="#668196" stroke-width="1.4"/></pattern>
 <pattern id="closet-hatch" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(35)"><path d="M0 0V14" stroke="#a4c1cf" opacity=".35" stroke-width="1.7"/></pattern>
-</defs><g id="rooms"></g><g id="walls" class="structure"></g><g id="features" class="structure"></g><g id="labels" class="structure"></g><g id="dims" class="dimensions structure"></g><g id="scale" class="structure"></g></svg></div>
+</defs><g id="rooms"></g><g id="walls" class="structure"></g><g id="features" class="structure"></g><g id="labels" class="structure"></g><g id="dims" class="dimensions structure"></g><g id="annotations" class="structure"></g><g id="scale" class="structure"></g></svg></div>
 <div class="legend" aria-label="Drawing legend"><span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h22" stroke="#4c6778" stroke-width="5"/></svg>Wall</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#31566a" aria-hidden="true"><path d="M5 13V2a11 11 0 0 1 11 11" stroke-dasharray="2 1"/><path d="M5 13V2" stroke-width="2"/></svg>Door swing</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#32778b" aria-hidden="true"><path d="M2 5h20v4H2zM2 7h20"/></svg>Window</span><span><b class="est">≈</b>Estimated</span><span><i class="heating-swatch" aria-hidden="true"></i>Floor heating</span></div>
 </section><aside class="side"><div class="side-head"><h2>Room schedule</h2><span class="unit">cm</span></div><ul class="schedule" id="schedule"></ul><details class="notes"><summary>Drawing notes</summary>
-<p>The overview supplies the room arrangement. Dimensioned sketches supply the lengths. Areas follow the floor outlines inside the walls and are rounded to the nearest 0.1 m². The hallway includes its landing, Bedroom 2 includes its closet, and the entrance includes the stairs.</p><p>Warm dashed dimensions and the ≈ symbol mark estimates. The room notes identify inferred openings and approximate measurements. All hinges, swing directions, stair treads and wall thicknesses are schematic.</p><p>The kitchen wall segments total 628 cm against a 650 cm overall length. The 22 cm difference is absorbed in the unlabelled solid wall. The 85 cm opening on the short wall has no confirmed door leaf.</p></details><p class="hint">Zoom in for detail. Drag the enlarged drawing or use the arrow keys to pan.</p></aside></div>
+<p>The overview supplies the room arrangement. Dimensioned sketches supply the lengths. Areas follow the floor outlines inside the walls and are rounded to the nearest 0.1 m². The hallway includes its landing, Bedroom 2 includes its closet, and the entrance includes the stairs.</p><p>Warm dashed dimensions and the ≈ symbol mark estimates. Red pairs labeled “drilled” mark approximate locations from the plan comments. Their spacing is schematic. The room notes identify inferred openings and approximate measurements. All hinges, swing directions, stair treads and wall thicknesses are schematic.</p><p>The kitchen wall segments total 628 cm against a 650 cm overall length. The 22 cm difference is absorbed in the unlabelled solid wall. The 85 cm opening on the short wall has no confirmed door leaf.</p></details><p class="hint">Zoom in for detail. Drag the enlarged drawing or use the arrow keys to pan.</p></aside></div>
 </main>
 <script>
 'use strict';
 // Plan coordinates use centimetres. Room polygons follow the inside faces of the walls.
 const rooms = [
-  {id:'living', name:'Living room', size:'≈775 × 445', estimated:true, points:'-785,660 -10,660 -10,1045 -235,1045 -235,1105 -785,1105', label:[-390,850], notes:['The lower wall runs 140 + 410 + 225 cm. The last 225 cm steps inward by 60 cm. The approximate depth uses the 285 and 160 cm side readings.','The 142 cm window starts 175 cm from the left corner. The 90 cm doorway to the hallway and its position are estimated.']},
+  {id:'living', name:'Living room', size:'≈775 × 445', estimated:true, points:'-785,720 -560,720 -560,660 -10,660 -10,1105 -785,1105', label:[-390,850], notes:['The upper wall runs from the 225 cm fireplace / chimney at the left through a 410 cm window to 140 cm of solid wall. The fireplace projects 60 cm into the room. Its footprint is excluded from the floor area.','The 142 cm window on the opposite wall starts 175 cm from the right corner. The 90 cm doorway to the hallway and its position are estimated.']},
   {id:'kitchen', heated:true, name:'Kitchen', size:'335 × 650', points:'0,0 335,0 335,650 0,650', label:[168,337], notes:['A 98 cm door meets the hallway 5 cm from the corner. The opposite short wall has a 10 cm return, an 85 cm exit and 240 cm of wall.','The 80 cm window is set 60 cm from the end. The new-room door opens into the kitchen about 10 cm down the shared wall from the top exit.']},
   {id:'hall', name:'Hallway', size:'430 × 150', points:'0,660 560,660 560,810 0,810', label:[168,714], notes:['The measured hallway is 430 × 150 cm. An estimated 130 cm continuation reaches the doorway to Bedroom 2 and the bathroom.','The hall serves the living room, kitchen, bathroom and both bedrooms. Its connection to the entrance and stairs is estimated.']},
   {id:'new', name:'New room', size:'≈320 × 440', estimated:true, points:'345,-120 665,-120 665,320 345,320', label:[505,106], notes:['The room extends 120 cm beyond the kitchen’s top wall. Its width follows Bedroom 1, giving an estimated footprint of 320 × 440 cm.','Two windows share the right wall symmetrically. At an estimated 80 cm each, they leave three equal clear spans of about 93 cm.','The doorway starts about 10 cm down the shared wall from the kitchen’s top corner. The estimated 85 cm leaf opens into the kitchen, hinged at the end nearest the exit.']},
@@ -154,18 +158,20 @@ for(const [start] of newRoomWindows)windowAt(673,start,windowWidth,90);
 windowAt(673,445,102,90);
 wall('h',655,-10,681,10,[[232,330],[361,447]]);
 door(330,655,98,180,1);door(361,655,86,0,-1);
-// Living-room recess and western window.
-wall('h',652,-801,-10,16,[[-610,-468]]);windowAt(-610,652,142);
-wall('v',-793,660,1105,16);wall('h',1113,-801,-219,16);
-wall('v',-227,1045,1105,16);wall('h',1053,-235,0,16);
-wall('v',-5,660,1045,10,[[692,782]]);door(-5,692,90,90,1,true);
+// Living room, upper-left chimney and windows on opposite walls.
+wall('h',652,-801,-10,16,[[-560,-150]]);windowAt(-560,652,410);
+wall('v',-793,660,1105,16);
+wall('h',1113,-801,-10,16,[[-327,-185]]);windowAt(-327,1113,142);
+wall('v',-5,660,1105,10,[[692,782]]);door(-5,692,90,90,1,true);
+draw(features,'rect',{id:'living-fireplace',x:-785,y:660,width:225,height:60,fill:'url(#chimney-masonry)',stroke:'#d8e4e7','stroke-width':2.2});
+label(byId('labels'),-672.5,698,'Fireplace / chimney','chimney-label');
 // The landing continues east of the measured 430 cm hall.
 wall('h',652,681,916,16);wall('v',908,660,1193,16);
 wall('v',565,660,1193,10,[[720,803]]);door(565,720,83,90,-1);
 wall('h',815,-10,560,10,[[46,146],[398,478]]);door(398,815,80,0,1,true);
 wall('v',340,820,1105,10);wall('v',337,1105,1193,16);
 wall('h',1201,329,916,16,[[632,732]]);windowAt(632,1201,100);
-wall('v',-8,1053,1105,16);wall('h',1113,-16,345,16,[[47,142]]);door(47,1113,95,0,-1,true);
+wall('h',1113,-10,345,16,[[47,142]]);door(47,1113,95,0,-1,true);
 // The closet and stair flight are drawn as fittings, with lighter line weight.
 draw(features,'rect',{x:570,y:660,width:330,height:60,fill:'url(#closet-hatch)',stroke:'#8eabbc','stroke-width':2});
 label(byId('labels'),735,697,'Closet · 60','minor');
@@ -192,14 +198,15 @@ dimension(0,0,335,0,-62,'335');dimension(345,-120,665,-120,-62,'≈320',true);
 dimension(345,-120,345,0,37,'120');
 dimension(0,0,0,650,-71,'650');dimension(665,-120,665,320,67,'≈440',true);
 dimension(665,330,665,650,67,'320');dimension(345,330,665,330,37,'320');
-dimension(-785,660,-10,660,-63,'775');dimension(-785,660,-785,1105,-61,'≈445',true);
-dimension(-235,1045,-10,1045,48,'225');dimension(-235,1045,-235,1105,-53,'60');
+dimension(-785,1105,-10,1105,58,'775');dimension(-785,660,-785,1105,-75,'≈445',true);
+dimension(-785,660,-560,660,-49,'225');dimension(-560,660,-150,660,-49,'410');
+dimension(-150,660,-10,660,-49,'140');dimension(-785,660,-785,720,-30,'60');
 dimension(0,810,430,810,-30,'430');dimension(0,660,0,810,40,'150');
 dimension(345,1193,560,1193,62,'≈215',true);dimension(345,820,345,1193,36,'≈373',true);
 dimension(570,1193,900,1193,62,'330');dimension(900,660,900,1193,66,'533');
 // Opening dimensions are shown at the selected room so nearby callouts stay legible.
 const openingWidths = {
-  living:[[-610,660,-468,660,42,'142'],[-10,692,-10,782,-55,'≈90',true]],
+  living:[[-327,1105,-185,1105,-43,'142'],[-10,692,-10,782,-55,'≈90',true]],
   kitchen:[[0,60,0,140,45,'80'],[232,650,330,650,-53,'98'],[240,0,325,0,-23,'85'],[345,10,345,95,42,'≈85',true]],
   new:[...newRoomWindows.map(([a,b])=>[665,a,665,b,-36,'≈80',true]),[345,10,345,95,42,'≈85',true]],
   bedroom1:[[665,445,665,547,-38,'102'],[361,650,447,650,-46,'86']],
@@ -214,6 +221,24 @@ function showOpeningWidths(id){
   for(const [x1,y1,x2,y2,offset,text,estimated] of openingWidths[id] || []){
     dimension(x1,y1,x2,y2,offset,text,estimated,openingMarks);
   }
+}
+// Each center comes from a plan comment. The dot spacing is symbolic.
+const drillMarks = [
+  {room:'New room', x:633, y:237, alongBottom:false},
+  {room:'New room', x:641, y:76, alongBottom:false},
+  {room:'Bedroom 1', x:633, y:563, alongBottom:false},
+  {room:'Bedroom 2', x:615, y:1172, alongBottom:true}
+];
+for (const {room,x,y,alongBottom} of drillMarks) {
+  const group = draw(byId('annotations'),'g',{
+    class:'drill-pair', transform:'translate('+x+' '+y+')',
+    role:'img', 'aria-label':room+', drilled'
+  });
+  for (const offset of [-11,11]) {
+    draw(group,'circle',{cx:alongBottom?offset:0,cy:alongBottom?0:offset,r:7.5});
+  }
+  const labelX = alongBottom ? 27 : -19;
+  label(group,labelX,7,'drilled','drill-label',{'text-anchor':alongBottom?'start':'end'});
 }
 // Graphic scale stays proportional through zoom and print.
 const scale=byId('scale');
