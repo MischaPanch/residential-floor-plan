@@ -51,14 +51,14 @@ main{max-width:1740px;margin:auto;padding:clamp(23px,3vw,44px) clamp(16px,4vw,72
 </defs><g id="rooms"></g><g id="walls" class="structure"></g><g id="features" class="structure"></g><g id="labels" class="structure"></g><g id="dims" class="dimensions structure"></g><g id="annotations" class="structure"></g><g id="scale" class="structure"></g></svg></div>
 <div class="legend" aria-label="Drawing legend"><span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h22" stroke="#4c6778" stroke-width="5"/></svg>Wall</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#31566a" aria-hidden="true"><path d="M5 13V2a11 11 0 0 1 11 11" stroke-dasharray="2 1"/><path d="M5 13V2" stroke-width="2"/></svg>Door swing</span><span><svg viewBox="0 0 24 14" fill="none" stroke="#32778b" aria-hidden="true"><path d="M2 5h20v4H2zM2 7h20"/></svg>Window</span><span><b class="est">≈</b>Estimated</span><span><i class="heating-swatch" aria-hidden="true"></i>Floor heating</span></div>
 </section><aside class="side"><div class="side-head"><h2>Room schedule</h2><span class="unit">cm</span></div><ul class="schedule" id="schedule"></ul><details class="notes"><summary>Drawing notes</summary>
-<p>The overview supplies the room arrangement. Dimensioned sketches supply the lengths. Areas follow the floor outlines inside the walls and are rounded to the nearest 0.1 m². The hallway includes its landing, Bedroom 2 includes its closet, and the entrance includes the stairs.</p><p>Warm dashed dimensions and the ≈ symbol mark estimates. Red pairs labeled “drilled” mark approximate locations from the plan comments. Their spacing is schematic. The room notes identify inferred openings and approximate measurements. All hinges, swing directions, stair treads and wall thicknesses are schematic.</p><p>The kitchen wall segments total 628 cm against a 650 cm overall length. The 22 cm difference is absorbed in the unlabelled solid wall. The 85 cm opening on the short wall has no confirmed door leaf.</p></details><p class="hint">Zoom in for detail. Drag the enlarged drawing or use the arrow keys to pan.</p></aside></div>
+<p>The overview supplies the room arrangement. Dimensioned sketches supply the lengths. Areas follow the floor outlines inside the walls and are rounded to the nearest 0.1 m². The hallway includes its landing, Bedroom 2 includes its closet, and the entrance includes the stairs.</p><p>Warm dashed dimensions and the ≈ symbol mark estimates. Red pairs labeled “drilled” mark approximate locations from the plan comments. Their spacing is schematic. The room notes identify inferred openings and approximate measurements. All hinges, swing directions, stair treads and wall thicknesses are schematic.</p><p>The kitchen wall segments total 628 cm against a 650 cm overall length. The drawing preserves both window widths and end offsets. The wall between the windows is drawn at approximately 134 cm to reconcile the 112 cm sketch segment with the overall length. The 85 cm opening on the short wall has no confirmed door leaf.</p></details><p class="hint">Zoom in for detail. Drag the enlarged drawing or use the arrow keys to pan.</p></aside></div>
 </main>
 <script>
 'use strict';
 // Plan coordinates use centimetres. Room polygons follow the inside faces of the walls.
 const rooms = [
   {id:'living', name:'Living room', size:'≈775 × 445', estimated:true, points:'-785,720 -560,720 -560,660 -10,660 -10,1105 -785,1105', label:[-390,850], notes:['The upper wall runs from the 225 cm fireplace / chimney at the left through a 410 cm window to 140 cm of solid wall. The fireplace projects 60 cm into the room. Its footprint is excluded from the floor area.','The 142 cm window on the opposite wall starts 175 cm from the right corner. The 90 cm doorway to the hallway and its position are estimated.']},
-  {id:'kitchen', heated:true, name:'Kitchen', size:'335 × 650', points:'0,0 335,0 335,650 0,650', label:[168,337], notes:['A 98 cm door meets the hallway 5 cm from the corner. The opposite short wall has a 10 cm return, an 85 cm exit and 240 cm of wall.','The 80 cm window is set 60 cm from the end. The new-room door opens into the kitchen about 10 cm down the shared wall from the top exit.']},
+  {id:'kitchen', heated:true, name:'Kitchen', size:'335 × 650', points:'0,0 335,0 335,650 0,650', label:[168,337], notes:['A 98 cm door meets the hallway 5 cm from the corner. The opposite short wall has a 10 cm return, an 85 cm exit and 240 cm of wall.','The exterior wall has an 80 cm window 60 cm from the top end and a 300 cm window 76 cm from the hallway end. The new-room door opens into the kitchen about 10 cm down the shared wall from the top exit.']},
   {id:'hall', name:'Hallway', size:'430 × 150', points:'0,660 560,660 560,810 0,810', label:[168,714], notes:['The measured hallway is 430 × 150 cm. An estimated 130 cm continuation reaches the doorway to Bedroom 2 and the bathroom.','The hall serves the living room, kitchen, bathroom and both bedrooms. Its connection to the entrance and stairs is estimated.']},
   {id:'new', name:'New room', size:'≈320 × 440', estimated:true, points:'345,-120 665,-120 665,320 345,320', label:[505,106], notes:['The room extends 120 cm beyond the kitchen’s top wall. Its width follows Bedroom 1, giving an estimated footprint of 320 × 440 cm.','Two windows share the right wall symmetrically. At an estimated 80 cm each, they leave three equal clear spans of about 93 cm.','The doorway starts about 10 cm down the shared wall from the kitchen’s top corner. The estimated 85 cm leaf opens into the kitchen, hinged at the end nearest the exit.']},
   {id:'bedroom1', name:'Bedroom 1', size:'320 × 320', points:'345,330 665,330 665,650 345,650', label:[505,475], notes:['The room measures 320 cm in both directions. Its 102 cm window sits 103 cm from the hallway end of the outside wall.','The 86 cm hallway door is approximately 16 cm from the kitchen-side corner.']},
@@ -147,7 +147,8 @@ function door(x,y,width,rotation=0,swing=1,estimate=false){
 wall('h',-8,-16,345,16,[[240,325]]);
 wall('h',-128,329,681,16);
 wall('v',337,-120,-16,16);
-wall('v',-8,0,650,16,[[60,140]]); windowAt(-8,60,80,90);
+wall('v',-8,0,650,16,[[60,140],[274,574]]);
+windowAt(-8,60,80,90);windowAt(-8,274,300,90);
 wall('v',340,0,650,10,[[10,95]]); door(340,10,85,90,1,true);
 wall('h',325,345,665,10);
 const windowWidth=80, clearSpan=(440-2*windowWidth)/3;
@@ -207,7 +208,7 @@ dimension(570,1193,900,1193,62,'330');dimension(900,660,900,1193,66,'533');
 // Opening dimensions are shown at the selected room so nearby callouts stay legible.
 const openingWidths = {
   living:[[-327,1105,-185,1105,-43,'142'],[-10,692,-10,782,-55,'≈90',true]],
-  kitchen:[[0,60,0,140,45,'80'],[232,650,330,650,-53,'98'],[240,0,325,0,-23,'85'],[345,10,345,95,42,'≈85',true]],
+  kitchen:[[0,60,0,140,45,'80'],[0,274,0,574,45,'300'],[232,650,330,650,-53,'98'],[240,0,325,0,-23,'85'],[345,10,345,95,42,'≈85',true]],
   new:[...newRoomWindows.map(([a,b])=>[665,a,665,b,-36,'≈80',true]),[345,10,345,95,42,'≈85',true]],
   bedroom1:[[665,445,665,547,-38,'102'],[361,650,447,650,-46,'86']],
   bath:[[398,820,478,820,55,'≈80',true]],
